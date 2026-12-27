@@ -6,6 +6,7 @@
 
 ### Start in 10 seconds
 
+- [**Quote exact product variants via Shopify UCP**](https://github.com/roamloop/roamloop/tree/main/ucp-offers) — Keep every variant's currency, seller, options, and product link together (`exact` vs `ask_first`), and avoid cross-currency min/max collisions ([Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83)).
 - [**Read a Modbus meter frame in your browser**](https://roamloop.github.io/meter/) — Paste one labelled reading (`229.80 V`) and a raw frame (`43 66 19 9A`), decode `230.10 V` locally, and copy the exact `hw modbus` CLI or `hw_modbus_read` MCP parameters.
 - [**Connect real devices with Hardware-Anything (`hw`)**](https://github.com/roamloop/hardware-anything) — One command (`pip install hardware-anything` or `uvx hardware-anything mcp`) gives Claude Code, Codex, Cursor, or OpenClaw 11 local MCP tools across Modbus TCP, MQTT 3.1.1, SCPI lab instruments, USB serial/ESP32, cameras, host power, Klipper, Shelly, and simulated actuator benches (`uvx hardware-anything==0.4.0 openenv-demo --seed 7` vs `--seed 2594`).
 - [**Step through live upstream issue replays**](https://roamloop.github.io/replay/) — Inspect reproducible local tool traces paired with upstream bug reports across Excel MCP, LeRobot, and Memory MCP.
