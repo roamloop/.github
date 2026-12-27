@@ -7,9 +7,11 @@
 | What passed? | What is still missing? |
 |---|---|
 | [Memory MCP returned one result.](https://github.com/roamloop/roamloop) | It skipped the first matching city. Compare the tool response with the expected name. |
-| [Two simulated moves completed.](https://github.com/roamloop/hardware-anything) | Only one reached the virtual switch. Check the sensor, then the receipt. |
+| [Hardware-Anything moved the virtual rig twice.](https://github.com/roamloop/hardware-anything) | Only one reached the virtual switch. Check the sensor, then the receipt. |
 | [The shop and warehouse agreed on the total.](https://github.com/roamloop/roamloop-reconcile) | The item counts in each box changed. Compare both parcel allocations before confirming a cancellation. |
 | [A rule chose the expected action on all 32 tickets.](https://github.com/roamloop/roamloop-lab) | It overpaid 15 of them. Run the synthetic ticket set with the remaining balance instead of the cumulative total. |
+
+**Read a meter with an agent.** [Hardware-Anything](https://github.com/roamloop/hardware-anything) connects a Modbus TCP meter, an MQTT sensor or a USB serial device. Use the CLI for SCPI instruments. With uvx and Python 3.11+, try `uvx hardware-anything==0.4.0 doctor` before connecting anything. To compare load travel on the same simulated switch, run `uvx hardware-anything==0.4.0 openenv-demo --seed 7`, then change `7` to `2594`.
 
 From a source checkout of [RoamLoop](https://github.com/roamloop/roamloop) with Node.js 22+, try one live local MCP lookup comparison.
 
