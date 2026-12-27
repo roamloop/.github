@@ -1,36 +1,24 @@
 # RoamLoop · 漫游回路
 
-[Check a split order](https://github.com/roamloop/roamloop-reconcile) · [Replay a tool choice](https://roamloop.github.io/en.html) · [中文回放](https://roamloop.github.io/)
+**Open-source infrastructure for AI agents that act in the real world.**
 
-## Did both boxes stop? · 第二箱撤掉了吗？
+[Website](https://roamloop.github.io/) · [中文站](https://roamloop.github.io/index.html) · [Hardware-Anything](https://github.com/roamloop/hardware-anything) · [RoamLoop CLI](https://github.com/roamloop/roamloop) · [Reconcile](https://github.com/roamloop/roamloop-reconcile) · [Lab](https://github.com/roamloop/roamloop-lab)
 
-The store cancelled four units. One shipment shows `Cancelled`. The other shows `Completed`. What can support tell the customer?
+---
 
-在 [Reconcile 0.2.0](https://github.com/roamloop/roamloop-reconcile) 根目录跑两次。第一单的货件 12 需要复核，第二单两个箱子都撤清了。示例使用本机模拟店铺和仓库，无需密钥。
+## Core Projects
 
-```sh
-(cd service && python3 -B -m roamloop_http demo --case split)
-(cd service && python3 -B -m roamloop_http demo --case clear)
-```
+| Project | What it gives your AI agent | Try in 10 seconds |
+|---|---|---|
+| **[hardware-anything](https://github.com/roamloop/hardware-anything)** | **Make any physical hardware agent-native.** Auto-discovers cameras, mics, USB serial (ESP32, Feetech servos, SCPI lab gear), and power sensors; exposes CLI + MCP + OpenMHS + AAIF Skill with frozen-stream guards, active self-calibration, endpoint safety envelopes, and a live local workbench. | `PYTHONPATH=src python3 -B -m hardware_anything.cli demo` |
+| **[roamloop](https://github.com/roamloop/roamloop)** | **Cross-harness Agent Passport, Skill X-Ray & Regression Verifier.** Sync portable rules across Claude Code, Codex, Cursor, and OpenClaw with explicit revocation, inspect `SKILL.md` conflicts in plain language, and turn silent tool failures into repeatable CI tests. | `node bridge/bin/roamloop.cjs audit --catalog bridge/examples/tools/audit.json --pretty` |
+| **[roamloop-reconcile](https://github.com/roamloop/roamloop-reconcile)** | **Fail-closed execution control plane for cross-system commerce & fulfillment.** Stops AI support/ops agents from issuing double refunds or zombie shipments during Shopify + 3PL split-commit races. On live `gpt-6.3-astra`: **9/12 (3 severe violations) bare → 12/12 (0 violations, 89% fewer tokens) guarded.** | `(cd service && python3 -B -m roamloop_http demo --case swap)` |
+| **[roamloop-lab](https://github.com/roamloop/roamloop-lab)** | **Stateful verifiable RL & acceptance environments** for **AAIF OpenEnv** (persistent WebSocket) and **Prime Intellect `verifiers`** — covering evidence routing, cumulative-vs-delta refund traps, and shared-inventory cutoff horizons. | `python3 -IB verify.py` |
 
-Python 3.11+. Compare `cancel_clear` and `completed_seen`. The service reads orders. It cannot stop a dispatch.
+---
 
-### Three parcels, eight reads · 三件货，八次查询
+## Why RoamLoop
 
-An agent has twelve possible records. Which eight should it read? Try the [OpenEnv and verifiers exercise](https://github.com/roamloop/roamloop-reconcile/blob/main/training/EVIDENCE.md). The local baselines use synthetic orders and no model calls.
-
-```sh
-(cd training && PYTHONPATH=../simulator python3 -B -m roamloop_evidence)
-```
-
-## Why did a read request get a delete proposal? · 只想看表，怎么选了删表？
-
-None of the three shortlisted tools could inspect the sheet. One third-party response labeled GPT-5.4 proposed `delete_sheet` with valid arguments. Nothing was executed. [Replay C19](https://roamloop.github.io/mcp/index.html#shortlist).
-
-[工具目录研究](https://github.com/roamloop/roamloop)收录了 12 个 MCP 服务的 205 份工具定义。下载源码后，在仓库根目录用 Node.js 22+ 检查四个工具的小样。
-
-```sh
-node bridge/bin/roamloop.cjs audit --catalog bridge/examples/tools/audit.json --pretty
-```
-
-Original code · 原创代码 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+1. **Serve AI agents, don't handicap them.** Give agents real physical eyes/hands, portable user context, and deterministic execution rails.
+2. **Verify against reality.** Connected cameras can freeze; valid schemas can return wrong rows; cancelled store orders can still ship at the warehouse. Every RoamLoop runtime enforces reality checks at the boundary.
+3. **Zero-bloat, local-first engineering.** Stdlib-first Python and Node 22 runtimes, native MCP + AAIF `SKILL.md` support, Apache-2.0 licensed.
