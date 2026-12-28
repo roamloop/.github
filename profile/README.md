@@ -2,19 +2,19 @@
 
 **Give AI agents direct tools for the physical and visual world.**
 
-### [CreaseRay](https://github.com/roamloop/creaseray) — Wrap any PNG or OBJ around a corner in one file
+### [CreaseRay](https://github.com/roamloop/creaseray) — Put any photo or OBJ on a corner screen in one file
 
-Print one A4 sheet and fold it at 90°, or generate flat pixel strips for an L-corner LED display — CLI, browser studio, stdio MCP server (`creaseray_render`), and Agent Skill in one zero-dependency Node.js file.
+Drag in a photo to lift the subject past the rim of an L-corner screen, fill the corner with a 2.5D relief panorama, or print a foldable A4/Letter illusion — browser studio, CLI, stdio MCP server (`creaseray_render`), and Agent Skill in one zero-dependency Node.js file.
 
-[![CreaseRay folded corner preview](https://raw.githubusercontent.com/roamloop/creaseray/main/docs/fold.gif)](https://roamloop.github.io/creaseray/#en)
+[![CreaseRay corner screen and folded print preview](https://raw.githubusercontent.com/roamloop/creaseray/main/docs/fold.gif)](https://roamloop.github.io/creaseray/#en)
 
-[**Try CreaseRay in your browser →**](https://roamloop.github.io/creaseray/#en) · [**中文工作台 →**](https://roamloop.github.io/creaseray/#zh) · [Source & MCP setup](https://github.com/roamloop/creaseray)
+[**Try CreaseRay in your browser →**](https://roamloop.github.io/creaseray/#en) · [**中文转角影棚 →**](https://roamloop.github.io/creaseray/#zh) · [Source & MCP setup](https://github.com/roamloop/creaseray)
 
 ```sh
-node creaseray.mjs --open
+node creaseray.mjs --wall --open
 ```
 
-一张 A4 纸折成街角立体屏，或把图片与 3D 模型直接导出为转角 LED 展开片源。无需安装依赖，浏览器本地处理，也支持通过 MCP 让 Agent 按已测场地一键换图。
+拖入一张照片，直接生成探出转角巨幕的裸眼 3D 破框或深景窗，也可以导出 6 秒三镜短片、A4/Letter 折纸卡或双屏 LED 展开片源。浏览器本地处理，零依赖单文件，支持 MCP 按已测场地一键换图。
 
 ### Other projects
 
